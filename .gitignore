@@ -1,0 +1,56 @@
+
+*.json
+logs/*
+outputs/*
+outputs
+slurm/*
+
+checkpoints
+notebooks
+*.pyc
+.idea/*
+
+tmp_sbatch.sh
+*.log
+
+*.hydra
+
+*.h5
+
+*.zip
+
+cancel.sh
+
+# slurm log files
+*.err
+*.out
+
+# figure
+*.png
+*.pdf
+
+# cuda build files
+*.egg-info
+build*
+dist*
+
+data
+*.pcd
+*__pycache__
+*.whl
+# local research workspaces / agent notes (not part of the release)
+claude/
+codex/
+memory/
+MEMORY.md
+PROGRESS.md
+tmp/
+tests/
+archive_tools/
+cacti_evidence/
+slurm_logs/
+visualizations/
+.wandb/
+.claude/
+.obsidian/
+.DS_Store
