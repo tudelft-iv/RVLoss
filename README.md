@@ -4,7 +4,7 @@
 
 <sup>1</sup>TU Delft, the Netherlands &nbsp; <sup>2</sup>University of Nottingham, UK
 
-**NeurIPS 2026** · [Paper (arXiv)](https://arxiv.org/abs/2608.18864) · [Project page](https://tudelft-iv.github.io/RVLoss/)
+**NeurIPS 2026** · [Paper (arXiv)](https://arxiv.org/abs/2608.18864) · [Project page](https://tudelft-iv.github.io/RVLoss/) · [Models (Hugging Face)](https://huggingface.co/ShimingWang/RVLoss)
 
 RVLoss is a self-supervised loss for feed-forward LiDAR scene flow. Instead of nearest-neighbour Chamfer matching, it runs a two-stage *runoff vote* per point cluster (top-k voting over nearest-neighbour displacements, then top-1 voting over the compensated candidates) and turns the winner into cluster-wise rigid and free-form pseudo-labels. It trains existing backbones (DeFlow, DeltaFlow) without changing their architecture.
 
@@ -40,6 +40,20 @@ python process.py --data_dir data/av2/h5py/sensor/train --scene_range 0,701
 ```
 
 Run the same command on `val` as well if you want the runoff-vote refinement at evaluation time.
+
+## Pretrained models
+
+The two AV2 checkpoints from the paper are on [Hugging Face](https://huggingface.co/ShimingWang/RVLoss). They are standard OpenSceneFlow checkpoints and load directly with `eval.py` and `save.py`.
+
+| Checkpoint | Backbone | Input frames | AV2 test, mean dynamic normalized EPE ↓ | AV2 val ↓ |
+|---|---|---:|---:|---:|
+| [`deltaflow-rvloss-av2.ckpt`](https://huggingface.co/ShimingWang/RVLoss/resolve/main/deltaflow-rvloss-av2.ckpt) | DeltaFlow | 5 | **0.163** | 0.179 |
+| [`deflow-rvloss-av2.ckpt`](https://huggingface.co/ShimingWang/RVLoss/resolve/main/deflow-rvloss-av2.ckpt) | DeFlow | 2 | 0.256 | 0.262 |
+
+```bash
+wget https://huggingface.co/ShimingWang/RVLoss/resolve/main/deltaflow-rvloss-av2.ckpt
+python eval.py checkpoint=deltaflow-rvloss-av2.ckpt dataset_path=data/av2/h5py/sensor data_mode=val
+```
 
 ## Training
 
