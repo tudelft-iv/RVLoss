@@ -53,6 +53,7 @@ class ModelWrapper(LightningModule):
             "leaderboard_version": 2,
             "supervised_flag": True,
             "save_res": False,
+            "save_debug_pkl": False, # True: also pickle every frame's input batch and model output to outputs/<res_name>/ (large)
             "res_name": "default",
             "num_frames": 2,
 
@@ -421,7 +422,7 @@ bash sceneflow_submit.sh {self.save_res_path}.zip --method-name {self.save_res_p
         else:
             final_flow[~batch['gm0']] = res_dict['flow'] + pose_flow[~batch['gm0']]
 
-        if self.save_res:
+        if self.save_debug_pkl:
             key = str(batch['timestamp'])
             scene_id = batch['scene_id']
             save_dir = f'outputs/{self.res_name}/{scene_id}'
@@ -493,7 +494,7 @@ bash sceneflow_submit.sh {self.save_res_path}.zip --method-name {self.save_res_p
 
             
                         ## hard-coded write 
-            if self.save_res:
+            if self.save_debug_pkl:
                 key = str(batch['timestamp'])
                 scene_id = batch['scene_id']
                 save_dir = f'outputs/{self.res_name}/{scene_id}'
